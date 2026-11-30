@@ -1,0 +1,12 @@
+# docker compose up  ->  http://localhost:3000
+# No .env or keys needed. Optionally export OPENAI_API_KEY (or put it in a .env next to this file).
+services:
+  web:
+    build: ./v2
+    ports:
+      - "3000:3000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - OPENAI_TRANSCRIBE_MODEL=${OPENAI_TRANSCRIBE_MODEL:-gpt-4o-transcribe}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4.1-mini}
+    restart: unless-stopped

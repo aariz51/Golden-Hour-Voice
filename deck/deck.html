@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Golden Hour — pitch deck</title>
+<style>
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #15191b; }
+section { width: 1280px; height: 720px; padding: 64px 80px; page-break-after: always; background: #f6f1e7; position: relative; overflow: hidden; }
+section.dark { background: #101416; color: #f5f0e6; }
+.k { font-size: 15px; letter-spacing: .16em; text-transform: uppercase; color: #b8741a; font-weight: 700; }
+.dark .k { color: #e9a23b; }
+h1 { font-size: 64px; line-height: 1.02; margin: 18px 0 0; letter-spacing: -.02em; }
+h2 { font-size: 44px; line-height: 1.08; margin: 14px 0 26px; letter-spacing: -.015em; max-width: 1000px; }
+p, li { font-size: 21px; line-height: 1.5; }
+ul { padding-left: 24px; margin: 0; } li { margin: 6px 0; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; }
+.card { background: #fffaf0; border: 1px solid #ddd3c2; border-radius: 16px; padding: 22px 24px; }
+.dark .card { background: #171c1e; border-color: #2c3436; }
+.card b { display: block; font-size: 19px; margin-bottom: 6px; }
+.card p, .card li { font-size: 17px; margin: 0; }
+.big { font-size: 56px; font-weight: 800; color: #b8741a; letter-spacing: -.02em; }
+.dark .big { color: #e9a23b; }
+table { border-collapse: collapse; width: 100%; font-size: 17px; }
+td, th { text-align: left; padding: 9px 12px; border-bottom: 1px solid #ddd3c2; vertical-align: top; }
+th { font-size: 14px; text-transform: uppercase; letter-spacing: .08em; color: #6b665d; }
+.foot { position: absolute; bottom: 30px; left: 80px; right: 80px; font-size: 13px; color: #8a847a; display: flex; justify-content: space-between; }
+.dark .foot { color: #6f6c66; }
+.quote { font-size: 26px; line-height: 1.45; border-left: 4px solid #e9a23b; padding-left: 22px; font-style: italic; }
+</style></head><body>
+
+<section class="dark">
+  <p class="k">Public infrastructure and civic services</p>
+  <h1>Golden Hour<br>पहला घंटा</h1>
+  <p style="font-size:28px;max-width:900px;margin-top:28px">A voice-first action room for Indian cyber-fraud victims. You say what happened, in Hindi, English or Hinglish, and one recording becomes your case, your recovery clock and your first-hour plan.</p>
+  <p style="color:#b9b6af;margin-top:30px">Repo: github.com/aariz51/Golden-Hour-Voice · Runs with <b>docker compose up</b></p>
+  <div class="foot"><span>Independent prototype. Not affiliated with I4C, MHA, NCRP or any bank. All case data is synthetic.</span><span>1</span></div>
+</section>
+
+<section>
+  <p class="k">The problem</p>
+  <h2>In cyber fraud, the outcome is decided in the first hour. The current experience is a form.</h2>
+  <div class="grid">
+    <div>
+      <table>
+        <tr><th>Reported within</th><th>Chance money is still freezable</th></tr>
+        <tr><td>Minutes</td><td><b>over 60%</b></td></tr>
+        <tr><td>24 hours</td><td>25 to 40%</td></tr>
+        <tr><td>7 days</td><td>5 to 10%</td></tr>
+      </table>
+      <p style="font-size:15px;color:#6b665d;margin-top:10px">Published freeze-success anchors; sources listed at /methodology in the app.</p>
+    </div>
+    <div>
+      <ul>
+        <li>NCRP complaints grew from <b>4.52 lakh (2021)</b> to about <b>23 lakh (2026)</b>.</li>
+        <li>Of about <b>₹52,969 crore</b> reported defrauded (Apr 2021 to Nov 2025), about <b>₹7,647 crore</b> was stopped. The other 86% moved through mule accounts while the victim was still filling in a form.</li>
+        <li>A panicking person does not know 1930 exists, that a complaint and a freeze request are different things, or which legal protection applies to them.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Golden Hour · Problem</span><span>2</span></div>
+</section>
+
+<section>
+  <p class="k">Why voice</p>
+  <h2>The person reporting is shaking, on a phone, often not comfortable typing English.</h2>
+  <div class="grid">
+    <div class="quote">“Bees minute pehle mere account se pachaas hazaar UPI se gaye. Bank wala bankar call aaya tha, maine OTP bata diya.”</div>
+    <div>
+      <ul>
+        <li>Today: a long typed form, English-first, asked at the worst possible moment.</li>
+        <li>Golden Hour: <b>one tap, one spoken sentence.</b> The app pulls out the four facts that change the advice: amount, payment route, how long ago, and whether the victim approved the payment.</li>
+        <li>It speaks the next missing question back aloud, so the person never has to read a form.</li>
+        <li>The same spoken account becomes the complaint narrative a police officer can act on.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Golden Hour · Why voice-first</span><span>3</span></div>
+</section>
+
+<section>
+  <p class="k">The solution: one core flow, end to end</p>
+  <h2>Speak → case built → live recovery clock → the next action, ranked by money recovered.</h2>
+  <div class="g3">
+    <div class="card"><b>1. Speak</b><p>Tap the mic and describe the fraud. Hindi, English or Hinglish in any browser; any Indian language when an OpenAI key is set (gpt-4o-transcribe).</p></div>
+    <div class="card"><b>2. Confirm</b><p>The four answers are filled from your voice and shown back with the transcript. Anything not heard is asked aloud, one question at a time.</p></div>
+    <div class="card"><b>3. Act</b><p>A live Recovery Clock shows your odds now. Actions are ordered by how much money each recovers: call 1930 first, with a Hindi or English call script.</p></div>
+    <div class="card"><b>Money trail</b><p>A layer map shows funds fanning out through mule accounts, which is what makes “act fast” concrete.</p></div>
+    <div class="card"><b>The liability fork</b><p>Unauthorised: RBI circular gives zero liability if the bank is told within 3 working days. Deceived: that rule does not apply, speed is the only lever.</p></div>
+    <div class="card"><b>The second victim</b><p>People whose whole account is frozen over one tainted payment get a legality test with real citations, a bank letter and an RTI draft.</p></div>
+  </div>
+  <div class="foot"><span>Golden Hour · Solution</span><span>4</span></div>
+</section>
+
+<section>
+  <p class="k">Users</p>
+  <h2>Two people on the same money trail.</h2>
+  <div class="grid">
+    <div class="card"><b>The victim (primary)</b>
+      <ul><li>Just lost money via UPI, card, net banking or wallet.</li><li>First-time digital payment users, older adults, small traders and gig workers are hit hardest and are least comfortable with forms.</li><li>Needs: what to do in the next ten minutes, in their own language.</li></ul></div>
+    <div class="card"><b>The frozen account holder</b>
+      <ul><li>Received a small payment that later turned out to be tainted; the bank debit-freezes the whole balance.</li><li>Shopkeepers and freelancers who accept UPI from strangers are most exposed.</li><li>Needs: whether the freeze is lawful, and a letter that asks for release of the undisputed amount.</li></ul></div>
+  </div>
+  <div class="foot"><span>Golden Hour · Users</span><span>5</span></div>
+</section>
+
+<section>
+  <p class="k">Addressable market</p>
+  <h2>Every digital-payment user is a potential victim. About 23 lakh people a year already are.</h2>
+  <div class="g3">
+    <div class="card"><span class="big">~23 lakh</span><p>NCRP cyber-fraud complaints in 2026: the people who need this flow this year.</p></div>
+    <div class="card"><span class="big">86%</span><p>Share of reported fraud value that was not stopped (₹52,969 cr reported, ₹7,647 cr stopped, Apr 2021 to Nov 2025).</p></div>
+    <div class="card"><span class="big">1 hour</span><p>The window in which freeze odds are highest. Every minute of speed the product buys converts into money returned.</p></div>
+  </div>
+  <p style="margin-top:28px">Who pays: this is civic infrastructure, so the end user never pays. Buyers are banks and payment apps (fraud-loss reduction and RBI grievance obligations), state cyber cells and police (better first reports), and CSR / digital-safety programmes.</p>
+  <div class="foot"><span>Golden Hour · Market</span><span>6</span></div>
+</section>
+
+<section>
+  <p class="k">Third-party dependencies and their risks</p>
+  <h2 style="font-size:36px;margin-bottom:16px">What it depends on, what it costs, and what happens if it goes away.</h2>
+  <table>
+    <tr><th>Dependency</th><th>Used for</th><th>Cost</th><th>Risk and fallback</th></tr>
+    <tr><td>Browser Web Speech API (Chrome, Edge)</td><td>Keyless voice input, Hindi and English</td><td>Free</td><td>Not in every browser (Firefox lacks it) and audio is processed by the browser vendor. Fallback: model path, or tap-to-answer.</td></tr>
+    <tr><td>OpenAI gpt-4o-transcribe</td><td>Speech to text in any Indian language, code-mixed speech</td><td>About $0.006 per minute (list price; check before launch)</td><td>Paid API, needs a key, data leaves India. Swap-in options: Bhashini (Government of India), Sarvam, AI4Bharat IndicConformer self-hosted.</td></tr>
+    <tr><td>OpenAI gpt-4.1-mini</td><td>Turning the transcript into four fields; drafting the complaint chronology</td><td>Fractions of a rupee per case at list price</td><td>Same as above. A deterministic rules reader already does the extraction when no key is set, so the flow never breaks.</td></tr>
+    <tr><td>Browser speechSynthesis</td><td>Reading the next question aloud</td><td>Free</td><td>Voice quality varies by device. Fallback: on-screen text.</td></tr>
+    <tr><td>Hosting (any Docker host)</td><td>Serving the app</td><td>Low; no database</td><td>Case data stays in the browser, so no stored PII and no database to breach.</td></tr>
+  </table>
+  <p style="font-size:15px;color:#6b665d;margin-top:10px;line-height:1.4">Not used and not needed: Aadhaar, PAN, card numbers, OTPs. The app never asks for them. It does not connect to NCRP, CFCFRMS or any bank; that integration is the one thing a prototype cannot have.</p>
+  <div class="foot"><span>Golden Hour · Dependencies</span><span>7</span></div>
+</section>
+
+<section>
+  <p class="k">Design choices that make it safe</p>
+  <h2>The model listens. A rules engine decides.</h2>
+  <ul>
+    <li>A model is used for exactly two jobs: understanding speech, and writing a clean chronology from a panicked account. It never decides what the victim should do.</li>
+    <li>The recovery clock, action ranking, liability branch and freeze legality test are deterministic, built on published figures and law (RBI/2017-18/15; BNSS sections 94, 106, 107; Madras, Bombay, Delhi and Karnataka High Court positions). Someone deciding what to do in ten minutes gets the same answer every time.</li>
+    <li>Every figure carries a source; every mocked part is listed on /how-it-works.</li>
+    <li>Runs with no keys: docker compose up shows the full voice flow using the browser engine.</li>
+  </ul>
+  <div class="foot"><span>Golden Hour · Safety and trust</span><span>8</span></div>
+</section>
+
+<section>
+  <p class="k">Go-to-market plan</p>
+  <h2>Reach victims where they already land in the first hour.</h2>
+  <div class="g3">
+    <div class="card"><b>Phase 1 · 0–3 months</b><ul><li>Pilot with one state cyber cell and the 1930 helpline: send the link by SMS after the call.</li><li>Add Tamil, Telugu, Bengali and Marathi with Bhashini.</li><li>Measure time from fraud to freeze request.</li></ul></div>
+    <div class="card"><b>Phase 2 · 3–9 months</b><ul><li>Banks and UPI apps link it from their “report fraud” screen and the post-transaction SMS.</li><li>WhatsApp entry point: send a voice note, get the plan back.</li><li>Common Service Centres and NGOs for older and rural users.</li></ul></div>
+    <div class="card"><b>Phase 3 · 9–18 months</b><ul><li>Hand over a pre-filled, structured report to NCRP and CFCFRMS through an official API.</li><li>Freeze-proportionality fields for banks (amount-limited freezes).</li><li>Funding: bank and fintech partnerships, CSR, government digital-safety grants.</li></ul></div>
+  </div>
+  <div class="foot"><span>Golden Hour · Go-to-market</span><span>9</span></div>
+</section>
+
+<section class="dark">
+  <p class="k">What is built today</p>
+  <h2>A working prototype, not a deck.</h2>
+  <ul>
+    <li>Voice triage as the front door: speak once, see the four answers filled, hear the next question aloud.</li>
+    <li>Live recovery clock, money-trail layer map, ranked first-hour actions, 1930 call script in Hindi and English.</li>
+    <li>Evidence locker, complaint drafting from the spoken account, recovery tracker, frozen-account legality test with a letter and RTI draft.</li>
+    <li>Next.js 16, React 19, TypeScript; <b>docker compose up</b> on port 3000; .env.example lists every variable; no keys needed to start.</li>
+  </ul>
+  <p style="margin-top:26px;color:#b9b6af">Next: one cyber-cell or bank pilot partner, and access to an Indic speech API for more languages.</p>
+  <div class="foot"><span>Golden Hour · Status</span><span>10</span></div>
+</section>
+</body></html>
